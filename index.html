@@ -1,0 +1,122 @@
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, KeyboardAvoidingView, ScrollView } from 'react-native';
+
+export default function App() {
+  const [loan, setLoan] = useState('');
+  const [rate, setRate] = useState('');
+  const [duration, setDuration] = useState('');
+  const [result, setResult] = useState('');
+
+  const calculate = () => {
+    if (loan && rate && duration) {
+      let interest = (loan * (rate/100) * duration);
+      let total = parseFloat(loan) + interest;
+      let monthly = total / duration;
+      setResult(`Monthly Payment: ${monthly.toFixed(2)}\nTotal Payment: ${total.toFixed(2)}`);
+    }
+  };
+
+  return (
+    <KeyboardAvoidingView style={styles.container} behavior="padding">
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={styles.card}>
+          <Text style={styles.header}>Calc-Later</Text>
+          
+          <TextInput
+            placeholder="Loan Amount"
+            keyboardType="numeric"
+            style={styles.input}
+            value={loan}
+            onChangeText={setLoan}
+          />
+          <TextInput
+            placeholder="Monthly Flat Rate (%)"
+            keyboardType="numeric"
+            style={styles.input}
+            value={rate}
+            onChangeText={setRate}
+          />
+          <TextInput
+            placeholder="Duration (Months)"
+            keyboardType="numeric"
+            style={styles.input}
+            value={duration}
+            onChangeText={setDuration}
+          />
+
+          <TouchableOpacity style={styles.button} onPress={calculate}>
+            <Text style={styles.buttonText}>Calculate</Text>
+          </TouchableOpacity>
+
+          {result !== '' && <Text style={styles.result}>{result}</Text>}
+        </View>
+
+        <Text style={styles.footer}>© Mwangi, All rights reserved</Text>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F8FA',
+  },
+  scroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  card: {
+    width: '95%',
+    backgroundColor: '#fff',
+    padding: 25,
+    borderRadius: 20,
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 6,
+    alignItems: 'center',
+  },
+  header: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#0D47A1',
+    marginBottom: 20,
+  },
+  input: {
+    width: '100%',
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 15,
+    fontSize: 16,
+    backgroundColor: '#F9FAFB',
+  },
+  button: {
+    backgroundColor: '#0D47A1',
+    paddingVertical: 14,
+    borderRadius: 12,
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  buttonText: {
+    color: '#FF6F00',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  result: {
+    marginTop: 20,
+    fontSize: 16,
+    color: '#333',
+    textAlign: 'center',
+  },
+  footer: {
+    marginTop: 25,
+    fontSize: 12,
+    color: '#888',
+  },
+});
